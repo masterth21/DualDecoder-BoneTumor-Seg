@@ -35,6 +35,7 @@ MODEL:
   DUAL_DECODER: true            # false = M0: chỉ 1 nhánh Region
   DECODER:
     TYPE: "unet3plus"           # "unet" = decoder cũ, giữ nguyên tên layer
+                                # Baseline Bảng I (chỉ khi DUAL_DECODER=false): "unet_std" | "unetpp" | "attention_unet"
     CAT_CHANNELS_REGION: 64     # kênh cho UNet3+ region
     CAT_CHANNELS_BOUNDARY: 32   # kênh cho UNet3+ boundary
   WEIGHTS_FILE_NAME: "model_dual_decoder_resnet_optimal"

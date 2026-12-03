@@ -173,7 +173,14 @@ def build_dual_decoder_resnet(cfg: DictConfig):
     # =========================================================================
     # 2. REGION DECODER BRANCH
     # =========================================================================
-    if decoder_type == "unet3plus":
+    from models.baseline_decoders import BASELINE_DECODERS, build_baseline_decoder
+    if decoder_type in BASELINE_DECODERS:
+        # Mô hình so sánh (U-Net / UNet++ / Attention U-Net): chỉ 1 nhánh, cùng encoder + pipeline với M0
+        if is_dual_decoder:
+            raise ValueError(f"MODEL.DECODER.TYPE={decoder_type} là baseline 1 nhánh: đặt MODEL.DUAL_DECODER=false")
+        print(f"[INFO] Baseline decoder: {decoder_type}")
+        f_region_full = build_baseline_decoder(decoder_type, [e1, e2, e3, e4, bottleneck], prefix="reg")
+    elif decoder_type == "unet3plus":
         from models.unet3plus_decoder import build_unet3plus_decoder
         cat_ch_reg = decoder_cfg.get("CAT_CHANNELS_REGION", 64)
         f_region_full = build_unet3plus_decoder([e1, e2, e3, e4, bottleneck], cat_ch_reg, prefix="reg", skip_cfg=region_skip_cfg)
